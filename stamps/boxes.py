@@ -1,11 +1,12 @@
 """Draws the boxes that MedicRx's reading and the stamp reader are both measured on, so the two see exactly the same pictures.
 
-    python3 stamps/boxes.py <medic-rx checkout> <out folder> test|dev|fresh
+    python3 stamps/boxes.py <medic-rx checkout> <out folder> test|dev|fresh|fresh2
 
 Writes <n>.jpg and boxes.json ({name: {lot, date, style}}). `test` was fixed before the reader was tuned and is only for the final
 comparison; `dev` has other lots, other places and other letter shapes, and is for trying things. Neither is ever trained on.
 `fresh` was made after `test` had been looked at: the same kinds of box with another seed and new lots, half of them with a Q or a 0 in it. No
 emulator read it, so boxes.json has where "LOT" and "EXP" were drawn (`words`: left, top, right, bottom, angle, text) in place of ML Kit's boxes.
+`fresh2` is another like it, made after `fresh` had been looked at.
 The letter shapes "doto" and "pressed" use in `test` (Doto, Overpass Mono, Share Tech Mono) are in no training stamp.
 """
 import json, math, os, random, re, sys
@@ -19,7 +20,7 @@ exec(source[source.index("DOTS = {"):source.index("def stamp(")], shapes)  # Med
 DOTS, WIDE = shapes["DOTS"] | {"C": shapes["WIDE"]["C"]}, shapes["WIDE"]
 SMOKE = {"stamped": ("497090", "2028-JA"), "askew": ("497090", "2028-JA"), "wide": ("497090", "2028-JA"), "october": ("K93095", "2027-0C"),
          "pressed": ("10527K", "2028-05"), "away": ("5263181940", "09/2027")}
-r = random.Random({"test": 20261231, "dev": 7, "fresh": 5150}[SET])
+r = random.Random({"test": 20261231, "dev": 7, "fresh": 5150, "fresh2": 8086}[SET])
 sans = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", n)
 def font(name, n, weight=None):
     f = ImageFont.truetype(f"{HERE}/fonts/{name}.ttf", n)
@@ -33,7 +34,7 @@ def lot(letters="AJSKC"):
     k = r.random()
     if k < .35: t[0] = r.choice(letters)
     elif k < .5: t[-1] = r.choice(letters)
-    if SET == "fresh" and r.random() < .5:   # a Q or a 0, wherever a letter may stand
+    if SET.startswith("fresh") and r.random() < .5:   # a Q or a 0, wherever a letter may stand
         k = r.choice([0, 0, n - 1, n - 1, r.randrange(n)]); t[k] = r.choice("QQ0")
     return "".join(t)
 def date(kinds=("two", "number")):
@@ -102,7 +103,7 @@ def again(name):
 
 os.makedirs(OUT, exist_ok=True); all_ = {}
 def keep(style, img, a, b):
-    n = f"{len(all_):03d}"; img.save(f"{OUT}/{n}.jpg", quality=90); all_[n] = dict(lot=a, date=b, style=style) | (dict(words=list(placed)) if SET == "fresh" else {})
+    n = f"{len(all_):03d}"; img.save(f"{OUT}/{n}.jpg", quality=90); all_[n] = dict(lot=a, date=b, style=style) | (dict(words=list(placed)) if SET.startswith("fresh") else {})
 if SET == "test":
     for n, (a, b) in SMOKE.items():
         keep("as it is", Image.open(f"{REPO}/tools/smoke/{n}.png").convert("RGB"), a, b)
@@ -113,7 +114,7 @@ if SET == "test":
     for _ in range(16): keep("doto", *printed("Doto", r.choice([700, 900]), r.uniform(0, 8)))
     for i in range(12): keep("pressed", *pressed(("OverpassMono", "ShareTechMono-Regular")[i % 2], None if i % 2 else 400))
     for i in range(12): keep("print", *printed(("ShareTechMono-Regular", "OverpassMono")[i % 2], None if not i % 2 else 500, 0))
-elif SET == "fresh":
+elif SET.startswith("fresh"):
     DOTS |= {"Q": "01110 10001 10001 10001 10101 10010 01101"}
     for _ in range(24): keep("dots", *dotted(DOTS))
     for _ in range(24): keep("wide dots", *dotted(DOTS | WIDE))
