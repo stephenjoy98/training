@@ -18,9 +18,9 @@ The training code itself is in MedicRx, `tools/stamps`.
 | the new reader alone | 85 | 0 | 0 |
 | the new reader when it's at least 0.6 sure, else today's | 100 | 1 | 0 |
 
-### With the letter Q (`stamps-q.bin` in MedicRx's `tools/stamps`, not chosen yet)
+### With the letter Q (`stamps.bin` in MedicRx's `tools/stamps`, the user's choice)
 
-| Sure from 0.6 | | current file | with Q |
+| Sure from 0.6 | | first version | with Q |
 |---|---|---|---|
 | 106 test boxes, no Q (second look) | with today's reading for the rest: both right / wrong lot / wrong date | 100 / 1 / 0 | 100 / 1 / 0 |
 | the same | alone | 85 / 0 / 0 | 81 / 0 / 0 |
