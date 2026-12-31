@@ -18,4 +18,13 @@ The training code itself is in MedicRx, `tools/stamps`.
 | the new reader alone | 85 | 0 | 0 |
 | the new reader when it's at least 0.6 sure, else today's | 100 | 1 | 0 |
 
-`test` has been used once with this model. A run of `Today's reading` takes about 100 minutes of Actions time.
+### With the letter Q (`stamps-q.bin` in MedicRx's `tools/stamps`, not chosen yet)
+
+| Sure from 0.6 | | current file | with Q |
+|---|---|---|---|
+| 106 test boxes, no Q (second look) | with today's reading for the rest: both right / wrong lot / wrong date | 100 / 1 / 0 | 100 / 1 / 0 |
+| the same | alone | 85 / 0 / 0 | 81 / 0 / 0 |
+| 112 new boxes, 41 lots with a Q (`stamps/fresh2`) | alone | 61 / 37 / 0 | 85 / 2 / 0 |
+| 112 with other print around the stamp, 40 with a Q (`stamps/busy`) | alone | 56 / 29 / 0 | 83 / 2 / 0 |
+
+`fresh` was used to look at the guard for Q, so it's no test any more. `test` has been looked at twice more, with the first and the second version with Q. A run of `Today's reading` takes about 100 minutes of Actions time.
