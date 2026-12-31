@@ -5,6 +5,7 @@ The training code itself is in MedicRx, `tools/stamps`.
 
 - `stamps/boxes.py` draws the boxes both readers are measured on: `stamps/test` (fixed before the reader was tuned, only for the comparison)
   and `stamps/dev` (for trying things). No photos, and none of them are trained on.
+- `stamps/fresh`: 112 more, made after `test` had been looked at, with lots that have a Q or a 0. Not read by MedicRx.
 - `stamps/harness` reads them with MedicRx as it is, on an emulator (`Today's reading` in Actions), as ML Kit runs only on Android.
 - `stamps/fonts`: Doto, Overpass Mono, Share Tech Mono, VT323 and Roboto Mono, from Google Fonts, under the SIL Open Font License 1.1.
 - `stamps/today.json`: what MedicRx 0.6.0 showed for each box, and the words ML Kit found. `stamps/compare.py` counts both readings.
