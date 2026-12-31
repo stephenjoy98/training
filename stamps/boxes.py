@@ -1,12 +1,12 @@
 """Draws the boxes that MedicRx's reading and the stamp reader are both measured on, so the two see exactly the same pictures.
 
-    python3 stamps/boxes.py <medic-rx checkout> <out folder> test|dev|fresh|fresh2
+    python3 stamps/boxes.py <medic-rx checkout> <out folder> test|dev|fresh|fresh2|busy
 
 Writes <n>.jpg and boxes.json ({name: {lot, date, style}}). `test` was fixed before the reader was tuned and is only for the final
 comparison; `dev` has other lots, other places and other letter shapes, and is for trying things. Neither is ever trained on.
 `fresh` was made after `test` had been looked at: the same kinds of box with another seed and new lots, half of them with a Q or a 0 in it. No
 emulator read it, so boxes.json has where "LOT" and "EXP" were drawn (`words`: left, top, right, bottom, angle, text) in place of ML Kit's boxes.
-`fresh2` is another like it, made after `fresh` had been looked at.
+`fresh2` is another like it, made after `fresh` had been looked at. `busy` has made-up DINs, phone numbers and addresses around the stamp too.
 The letter shapes "doto" and "pressed" use in `test` (Doto, Overpass Mono, Share Tech Mono) are in no training stamp.
 """
 import json, math, os, random, re, sys
@@ -20,7 +20,8 @@ exec(source[source.index("DOTS = {"):source.index("def stamp(")], shapes)  # Med
 DOTS, WIDE = shapes["DOTS"] | {"C": shapes["WIDE"]["C"]}, shapes["WIDE"]
 SMOKE = {"stamped": ("497090", "2028-JA"), "askew": ("497090", "2028-JA"), "wide": ("497090", "2028-JA"), "october": ("K93095", "2027-0C"),
          "pressed": ("10527K", "2028-05"), "away": ("5263181940", "09/2027")}
-r = random.Random({"test": 20261231, "dev": 7, "fresh": 5150, "fresh2": 8086}[SET])
+NEW = SET not in ("test", "dev")
+r = random.Random({"test": 20261231, "dev": 7, "fresh": 5150, "fresh2": 8086, "busy": 3141}[SET])
 sans = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", n)
 def font(name, n, weight=None):
     f = ImageFont.truetype(f"{HERE}/fonts/{name}.ttf", n)
@@ -34,7 +35,7 @@ def lot(letters="AJSKC"):
     k = r.random()
     if k < .35: t[0] = r.choice(letters)
     elif k < .5: t[-1] = r.choice(letters)
-    if SET.startswith("fresh") and r.random() < .5:   # a Q or a 0, wherever a letter may stand
+    if NEW and r.random() < .5:   # a Q or a 0, wherever a letter may stand
         k = r.choice([0, 0, n - 1, n - 1, r.randrange(n)]); t[k] = r.choice("QQ0")
     return "".join(t)
 def date(kinds=("two", "number")):
@@ -46,6 +47,15 @@ def paper():
     c = r.randint(196, 240); return tuple(max(0, min(255, c + d)) for d in (r.randint(-4, 8), r.randint(-6, 4), r.randint(-24, 2)))
 def words(d, x, y, step, size, pair=("LOT:", "EXP:")):
     for i, w in enumerate(pair): d.text((x, y + i * step), w, "#3A3A3A", sans(size)); drawn.append((d.textbbox((x, y + i * step), w, sans(size)), w))
+    more(d, x, y, step, size)
+def more(d, x, y, step, size):
+    """Other print around a stamp, as on real boxes. Every number is made up."""
+    if SET != "busy": return
+    f = lambda n: "".join(r.choice("0123456789") for _ in range(n))
+    above = [f"DIN {f(8)}", f"NPN {f(8)}", f"DIN: {f(8)}", f"REF {f(6)}", f"GTIN {f(14)}", f"80 TABLETS {f(5)}"]; phone = f"1-800-555-01{f(2)}"
+    below = [phone, f"QUESTIONS? {phone}", f"{f(4)} MAIN STREET, UNIT {f(3)}", f"TORONTO ON M{f(1)}K {f(1)}B{f(1)}", f"TEL. 416-555-01{f(2)}", f"P.O. BOX {f(5)}"]
+    for at, t in ((-step * r.uniform(.75, 1), r.choice(above)), (step * r.uniform(1.95, 2.2), r.choice(below))):
+        n = int(size * r.uniform(.8, 1.05)); d.text((x, y + at), t, "#3A3A3A", sans(n)); drawn.append((d.textbbox((x, y + at), t, sans(n)), t))
 drawn, placed = [], []   # where the words are: on the straight box, and in the picture
 def finish(img, ground):
     lean = r.uniform(-4, 4); img = img.rotate(lean, Image.BICUBIC, fillcolor=ground)
@@ -96,14 +106,14 @@ def pressed(name, weight):
     m = m.filter(ImageFilter.GaussianBlur(r.uniform(1.2, 1.9))); k = r.randint(1, 2); q = r.uniform(.17, .3); base = r.randint(160, 205)
     dark, lit = ImageChops.offset(m, k, -k).point(lambda v: int(v * q)), ImageChops.offset(m, -k, k).point(lambda v: int(v * q))
     img = Image.new("L", (1080, 720), base); img = ImageChops.subtract(ImageChops.add(img, lit), dark); d = ImageDraw.Draw(img)
-    d.text((140, 260), "LOT", 40, sans(40)); d.text((140, 260 + step), "EXP", 40, sans(40)); drawn.extend((d.textbbox((140, 260 + i * step), w, sans(40)), w) for i, w in enumerate(("LOT", "EXP")))
+    d.text((140, 260), "LOT", 40, sans(40)); d.text((140, 260 + step), "EXP", 40, sans(40)); drawn.extend((d.textbbox((140, 260 + i * step), w, sans(40)), w) for i, w in enumerate(("LOT", "EXP"))); more(d, 140, 260, step, 40)
     return finish(img.convert("RGB"), (base,) * 3), a, b
 def again(name):
     img = Image.open(f"{REPO}/tools/smoke/{name}.png").convert("RGB"); return finish(img, img.getpixel((5, 5)))
 
 os.makedirs(OUT, exist_ok=True); all_ = {}
 def keep(style, img, a, b):
-    n = f"{len(all_):03d}"; img.save(f"{OUT}/{n}.jpg", quality=90); all_[n] = dict(lot=a, date=b, style=style) | (dict(words=list(placed)) if SET.startswith("fresh") else {})
+    n = f"{len(all_):03d}"; img.save(f"{OUT}/{n}.jpg", quality=90); all_[n] = dict(lot=a, date=b, style=style) | (dict(words=list(placed)) if NEW else {})
 if SET == "test":
     for n, (a, b) in SMOKE.items():
         keep("as it is", Image.open(f"{REPO}/tools/smoke/{n}.png").convert("RGB"), a, b)
@@ -114,7 +124,7 @@ if SET == "test":
     for _ in range(16): keep("doto", *printed("Doto", r.choice([700, 900]), r.uniform(0, 8)))
     for i in range(12): keep("pressed", *pressed(("OverpassMono", "ShareTechMono-Regular")[i % 2], None if i % 2 else 400))
     for i in range(12): keep("print", *printed(("ShareTechMono-Regular", "OverpassMono")[i % 2], None if not i % 2 else 500, 0))
-elif SET.startswith("fresh"):
+elif NEW:
     DOTS |= {"Q": "01110 10001 10001 10001 10101 10010 01101"}
     for _ in range(24): keep("dots", *dotted(DOTS))
     for _ in range(24): keep("wide dots", *dotted(DOTS | WIDE))
