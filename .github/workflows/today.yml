@@ -1,0 +1,68 @@
+# Reads the boxes in stamps/test and stamps/dev with MedicRx as it is today, on an emulator, as ML Kit runs only on Android.
+name: Today's reading
+on:
+  push:
+    paths: [stamps/harness/**, stamps/test/**, stamps/dev/**, .github/workflows/today.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: today-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # MedicRx 0.6.0
+  MEDICRX: 7d8c7e6c9c9d84f5829cf720e24c47871d3ff2ff
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { repository: stephenjoy98/medic-rx, ref: "${{ env.MEDICRX }}", submodules: recursive, path: app }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v5
+      - run: python3 stamps/harness/patch.py app
+      - run: ./gradlew --no-daemon :app:assembleDebug
+        working-directory: app
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: app/app/build/outputs/apk/debug/app-debug.apk }
+  read:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash stamps/harness/read.sh ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "read-${{ matrix.part }}", path: out }
+  # One table, printed in the log too.
+  table:
+    needs: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { pattern: read-*, merge-multiple: true, path: out }
+      - run: python3 -I stamps/harness/table.py out | tee table.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: today, path: "today.json" }
