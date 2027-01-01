@@ -1,0 +1,382 @@
+{
+ "000": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "001": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "002": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "003": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "004": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "005": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "006": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "007": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "008": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "009": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "010": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "011": {
+  "lot": "497090",
+  "date": "2028-JA",
+  "style": "moved"
+ },
+ "012": {
+  "lot": "K93095",
+  "date": "2027-0C",
+  "style": "moved"
+ },
+ "013": {
+  "lot": "K93095",
+  "date": "2027-0C",
+  "style": "moved"
+ },
+ "014": {
+  "lot": "K93095",
+  "date": "2027-0C",
+  "style": "moved"
+ },
+ "015": {
+  "lot": "K93095",
+  "date": "2027-0C",
+  "style": "moved"
+ },
+ "016": {
+  "lot": "10527K",
+  "date": "2028-05",
+  "style": "moved"
+ },
+ "017": {
+  "lot": "10527K",
+  "date": "2028-05",
+  "style": "moved"
+ },
+ "018": {
+  "lot": "10527K",
+  "date": "2028-05",
+  "style": "moved"
+ },
+ "019": {
+  "lot": "10527K",
+  "date": "2028-05",
+  "style": "moved"
+ },
+ "020": {
+  "lot": "5263181940",
+  "date": "09/2027",
+  "style": "moved"
+ },
+ "021": {
+  "lot": "5263181940",
+  "date": "09/2027",
+  "style": "moved"
+ },
+ "022": {
+  "lot": "5263181940",
+  "date": "09/2027",
+  "style": "moved"
+ },
+ "023": {
+  "lot": "5263181940",
+  "date": "09/2027",
+  "style": "moved"
+ },
+ "024": {
+  "lot": "3387500",
+  "date": "2030-JA",
+  "style": "dots"
+ },
+ "025": {
+  "lot": "372651A",
+  "date": "2028-JA",
+  "style": "dots"
+ },
+ "026": {
+  "lot": "K48395",
+  "date": "2028-0C",
+  "style": "dots"
+ },
+ "027": {
+  "lot": "803340",
+  "date": "2031-JA",
+  "style": "dots"
+ },
+ "028": {
+  "lot": "361341",
+  "date": "11/2028",
+  "style": "dots"
+ },
+ "029": {
+  "lot": "0658948",
+  "date": "2027-JA",
+  "style": "dots"
+ },
+ "030": {
+  "lot": "A14193",
+  "date": "2030-0C",
+  "style": "dots"
+ },
+ "031": {
+  "lot": "00883K",
+  "date": "07/2027",
+  "style": "dots"
+ },
+ "032": {
+  "lot": "K34072",
+  "date": "2027-0C",
+  "style": "dots"
+ },
+ "033": {
+  "lot": "198296",
+  "date": "2030-0C",
+  "style": "dots"
+ },
+ "034": {
+  "lot": "002516",
+  "date": "2031-JA",
+  "style": "dots"
+ },
+ "035": {
+  "lot": "S93192",
+  "date": "01/2031",
+  "style": "dots"
+ },
+ "036": {
+  "lot": "S19128",
+  "date": "09/2028",
+  "style": "dots"
+ },
+ "037": {
+  "lot": "445166",
+  "date": "2031-0C",
+  "style": "dots"
+ },
+ "038": {
+  "lot": "106792",
+  "date": "2029-JA",
+  "style": "wide dots"
+ },
+ "039": {
+  "lot": "833125",
+  "date": "2029-0C",
+  "style": "wide dots"
+ },
+ "040": {
+  "lot": "402067A",
+  "date": "2030-08",
+  "style": "wide dots"
+ },
+ "041": {
+  "lot": "11489J",
+  "date": "2031-JA",
+  "style": "wide dots"
+ },
+ "042": {
+  "lot": "565630",
+  "date": "2031-JA",
+  "style": "wide dots"
+ },
+ "043": {
+  "lot": "26002675",
+  "date": "2027-0C",
+  "style": "wide dots"
+ },
+ "044": {
+  "lot": "K35873",
+  "date": "04/2027",
+  "style": "wide dots"
+ },
+ "045": {
+  "lot": "031776",
+  "date": "2030-JA",
+  "style": "wide dots"
+ },
+ "046": {
+  "lot": "K11491",
+  "date": "2030-08",
+  "style": "wide dots"
+ },
+ "047": {
+  "lot": "4388317",
+  "date": "2027-0C",
+  "style": "wide dots"
+ },
+ "048": {
+  "lot": "520340",
+  "date": "2028-0C",
+  "style": "wide dots"
+ },
+ "049": {
+  "lot": "495660",
+  "date": "07/2029",
+  "style": "wide dots"
+ },
+ "050": {
+  "lot": "A16734",
+  "date": "2030-JA",
+  "style": "wide dots"
+ },
+ "051": {
+  "lot": "05169784",
+  "date": "07/2029",
+  "style": "wide dots"
+ },
+ "052": {
+  "lot": "T0021581",
+  "date": "2030-01",
+  "style": "pressed"
+ },
+ "053": {
+  "lot": "486546",
+  "date": "2031-06",
+  "style": "pressed"
+ },
+ "054": {
+  "lot": "E203271",
+  "date": "2029-05",
+  "style": "pressed"
+ },
+ "055": {
+  "lot": "1723143",
+  "date": "12/2027",
+  "style": "pressed"
+ },
+ "056": {
+  "lot": "E2001192",
+  "date": "2027-01",
+  "style": "pressed"
+ },
+ "057": {
+  "lot": "4906068",
+  "date": "2029-12",
+  "style": "pressed"
+ },
+ "058": {
+  "lot": "Y44688",
+  "date": "2028-03",
+  "style": "pressed"
+ },
+ "059": {
+  "lot": "446431",
+  "date": "07/2027",
+  "style": "pressed"
+ },
+ "060": {
+  "lot": "2467709",
+  "date": "2031-11",
+  "style": "pressed"
+ },
+ "061": {
+  "lot": "34683F",
+  "date": "04/2028",
+  "style": "pressed"
+ },
+ "062": {
+  "lot": "195285",
+  "date": "02/2027",
+  "style": "pressed"
+ },
+ "063": {
+  "lot": "728902",
+  "date": "05/2030",
+  "style": "pressed"
+ },
+ "064": {
+  "lot": "1535429",
+  "date": "12/2027",
+  "style": "print"
+ },
+ "065": {
+  "lot": "F13072",
+  "date": "2027-JA",
+  "style": "print"
+ },
+ "066": {
+  "lot": "710699P",
+  "date": "11/2031",
+  "style": "print"
+ },
+ "067": {
+  "lot": "052148",
+  "date": "2030-JA",
+  "style": "print"
+ },
+ "068": {
+  "lot": "152676",
+  "date": "2030-0C",
+  "style": "print"
+ },
+ "069": {
+  "lot": "F374054",
+  "date": "2031-05",
+  "style": "print"
+ },
+ "070": {
+  "lot": "M490678",
+  "date": "10/2027",
+  "style": "print"
+ },
+ "071": {
+  "lot": "157125",
+  "date": "2029-JA",
+  "style": "print"
+ },
+ "072": {
+  "lot": "008577",
+  "date": "2027-JA",
+  "style": "print"
+ },
+ "073": {
+  "lot": "080048",
+  "date": "03/2030",
+  "style": "print"
+ },
+ "074": {
+  "lot": "023195",
+  "date": "2028-JA",
+  "style": "print"
+ },
+ "075": {
+  "lot": "J24663",
+  "date": "2031-0C",
+  "style": "print"
+ }
+}
